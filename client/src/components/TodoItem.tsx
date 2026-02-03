@@ -4,11 +4,10 @@ import TodoItemViewModel from '../viewmodels/TodoItemViewModel';
 
 type TodoItemProps = {
     viewModel: TodoItemViewModel,
-    deleteItem: () => void
 }
 
 export default observer(
-    ({viewModel, deleteItem} : TodoItemProps) => {
+    ({viewModel} : TodoItemProps) => {
         
         const [isEditing, setIsEditing] = useState(false);
         const [content, setContent] = useState(viewModel.content);
@@ -30,6 +29,10 @@ export default observer(
         function update() {
             viewModel.updateContent(content);
             setIsEditing(false);
+        }
+
+        function deleteItem() {
+            viewModel.deleteTodoItem();
         }
 
         return (

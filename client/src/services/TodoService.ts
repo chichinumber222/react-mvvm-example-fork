@@ -1,6 +1,5 @@
 import TodoItem from '../models/TodoItem';
 import ServerResponseInterface from './ServerResponseInterface';
-import { Server } from 'http';
 
 const url = "http://localhost:4963/todos";
 

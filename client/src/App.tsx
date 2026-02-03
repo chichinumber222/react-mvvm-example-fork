@@ -1,5 +1,4 @@
 import React from 'react';
-import './App.css';
 import TodoService from './services/TodoService';
 import TodoList from './components/TodoList';
 import TodoListViewModel from './viewmodels/TodoListViewModel';

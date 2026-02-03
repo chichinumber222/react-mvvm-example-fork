@@ -30,7 +30,8 @@ export default class TodoListViewModel extends PromiseAwareViewModelBase {
                 this.didRequestFail = true;
                 this.failReason = response.failReason;
             } else {
-                this.todoItems = (response.data as Array<TodoItem>).map(item => new TodoItemViewModel(this.service, item));
+                this.todoItems = (response.data as Array<TodoItem>)
+                    .map(item => new TodoItemViewModel(this.service, item, () => this.remove(item.id)));
             }
         });
     }
@@ -50,31 +51,21 @@ export default class TodoListViewModel extends PromiseAwareViewModelBase {
                 this.didRequestFail = true;
                 this.failReason = response.failReason;
             } else {
-                this.todoItems.push(
-                    new TodoItemViewModel(
-                        this.service,
-                        new TodoItem(
-                            response.data as number, 
-                            content, 
-                            false
-                        )
-                    )
-                );
+                this.insert(new TodoItemViewModel(
+                    this.service, 
+                    new TodoItem(response.data as number, content, false),
+                    () => this.remove(response.data as number)
+                ));
             }
         });
     }
 
-    public async deleteTodoItem(id: number) {
-        await this.runWithAwareness(async () => {
-            var response = await this.service.deleteTodo(id);
+    public insert(item: TodoItemViewModel) {
+        this.todoItems.push(item);
+    }
 
-            if (response.didFail) {
-                this.didRequestFail = true;
-                this.failReason = response.failReason;
-            } else {
-                this.todoItems = this.todoItems.filter(item => item.id !== id);
-            }
-        });
+    public remove(id: number) {
+        this.todoItems = this.todoItems.filter(item => item.id !== id);
     }
 
     //#endregion

@@ -7,7 +7,8 @@ export default class TodoItemViewModel extends PromiseAwareViewModelBase {
 
     constructor(
         private service: TodoService,
-        model : TodoItem
+        model : TodoItem,
+        private remove: () => void
     ) { 
         super();
         this.id = model.id;
@@ -58,6 +59,18 @@ export default class TodoItemViewModel extends PromiseAwareViewModelBase {
                 this.failReason = response.failReason;
             } else {
                 this.isDone = isDone;
+            }
+        });
+    }
+        public async deleteTodoItem() {
+        await this.runWithAwareness(async () => {
+            var response = await this.service.deleteTodo(this.id);
+
+            if (response.didFail) {
+                this.didRequestFail = true;
+                this.failReason = response.failReason;
+            } else {
+                this.remove()
             }
         });
     }
