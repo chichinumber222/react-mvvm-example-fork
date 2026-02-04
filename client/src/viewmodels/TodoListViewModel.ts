@@ -30,7 +30,7 @@ export default class TodoListViewModel extends PromiseAwareViewModelBase {
                 this.didRequestFail = true;
                 this.failReason = response.failReason;
             } else {
-                this.todoItems = (response.data as Array<TodoItem>)
+                this.todoItems = (response.data!)
                     .map(item => new TodoItemViewModel(this.service, item, () => this.remove(item.id)));
             }
         });
@@ -53,8 +53,8 @@ export default class TodoListViewModel extends PromiseAwareViewModelBase {
             } else {
                 this.insert(new TodoItemViewModel(
                     this.service, 
-                    new TodoItem(response.data as number, content, false),
-                    () => this.remove(response.data as number)
+                    new TodoItem(response.data!, content, false),
+                    () => this.remove(response.data!)
                 ));
             }
         });

@@ -10,14 +10,14 @@ export default observer(
     ({viewModel} : TodoItemProps) => {
         
         const [isEditing, setIsEditing] = useState(false);
-        const [content, setContent] = useState(viewModel.content);
+        const [draftContent, setDraftContent] = useState('');
 
         function onCheckboxChanged(e: React.FormEvent<HTMLInputElement>) {
             viewModel.setIsDone(e.currentTarget.checked);
         }
 
         function onInputChanged(e: React.FormEvent<HTMLInputElement>) {
-            setContent(e.currentTarget.value);
+            setDraftContent(e.currentTarget.value);
         }
 
         function onInputKeyUp(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -27,12 +27,17 @@ export default observer(
         }
 
         function update() {
-            viewModel.updateContent(content);
+            viewModel.updateContent(draftContent);
             setIsEditing(false);
         }
 
         function deleteItem() {
             viewModel.deleteTodoItem();
+        }
+
+        function startDrafting() {
+            setDraftContent(viewModel.content);
+            setIsEditing(true);
         }
 
         return (
@@ -43,11 +48,14 @@ export default observer(
                 {viewModel.isAwaiting
                     ? <span>Loading...</span>
                     : isEditing
-                        ? <input onChange={onInputChanged} onKeyUp={onInputKeyUp} value={content}/>
-                        : <span onClick={() => setIsEditing(true)}>{content}</span>}
+                        ? <input onChange={onInputChanged} onKeyUp={onInputKeyUp} value={draftContent}/>
+                        : <span onClick={startDrafting}>{viewModel.content}</span>}
                 {isEditing
                     ? <button onClick={update}>Done</button>
                     : <button onClick={deleteItem}>Delete</button>}
+                {viewModel.didRequestFail
+                        ? <span>{viewModel.failReason}</span> 
+                        : null}
             </li>
         );
     }

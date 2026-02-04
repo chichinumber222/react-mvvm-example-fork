@@ -62,7 +62,8 @@ export default class TodoItemViewModel extends PromiseAwareViewModelBase {
             }
         });
     }
-        public async deleteTodoItem() {
+
+    public async deleteTodoItem() {
         await this.runWithAwareness(async () => {
             var response = await this.service.deleteTodo(this.id);
 
